@@ -30,7 +30,7 @@ class Store {
   orderCount: number = 0;
 
   // Config: every Nth order gets a discount
-  readonly DISCOUNT_EVERY_N_ORDERS = 2;
+  readonly DISCOUNT_EVERY_N_ORDERS = 5;
   readonly DISCOUNT_PERCENT = 10;
 
   constructor() {

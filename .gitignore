@@ -141,3 +141,4 @@ vite.config.ts.timestamp-*
 # Envs
 .env
 .env.example
+claude

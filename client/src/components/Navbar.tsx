@@ -7,6 +7,7 @@
 
 import Link from 'next/link';
 import { useAuth } from '@/lib/auth';
+import { useCart } from '@/lib/cart';
 import { usePathname } from 'next/navigation';
 
 // Icon components
@@ -68,6 +69,7 @@ const HomeIcon = () => (
 
 export function Navbar() {
   const { user, isAuthenticated, isAdmin, logout } = useAuth();
+  const { itemCount, availableCoupons } = useCart();
   const pathname = usePathname();
 
   const isActive = (path: string) => pathname === path;
@@ -86,9 +88,33 @@ export function Navbar() {
 
           {isAuthenticated && (
             <>
-              <NavButton href="/cart" active={isActive('/cart')} icon={<CartIcon />} label="Cart" />
+              {/* Cart with badge */}
+              <Link
+                href="/cart"
+                className={`nav-icon-btn relative ${isActive('/cart') ? 'nav-icon-btn-active' : ''}`}
+                title="Cart"
+              >
+                <CartIcon />
+                {itemCount > 0 && (
+                  <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] flex items-center justify-center text-[10px] font-bold bg-gradient-to-r from-purple-500 to-indigo-500 text-white rounded-full px-1 shadow-lg shadow-purple-500/30">
+                    {itemCount > 99 ? '99+' : itemCount}
+                  </span>
+                )}
+              </Link>
               <NavButton href="/orders" active={isActive('/orders')} icon={<OrdersIcon />} label="Orders" />
-              <NavButton href="/discounts" active={isActive('/discounts')} icon={<CouponIcon />} label="Coupons" />
+              {/* Coupons with badge */}
+              <Link
+                href="/discounts"
+                className={`nav-icon-btn relative ${isActive('/discounts') ? 'nav-icon-btn-active' : ''}`}
+                title="Coupons"
+              >
+                <CouponIcon />
+                {availableCoupons > 0 && (
+                  <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] flex items-center justify-center text-[10px] font-bold bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-full px-1 shadow-lg shadow-green-500/30">
+                    {availableCoupons > 99 ? '99+' : availableCoupons}
+                  </span>
+                )}
+              </Link>
             </>
           )}
 

@@ -84,7 +84,9 @@ export default function DiscountsPage() {
           {/* Active codes */}
           {activeCodes.length > 0 && (
             <div className="mb-8">
-              <h2 className="text-xl font-semibold mb-4">Available</h2>
+              <h2 className="text-xl font-semibold mb-4 text-purple-300">
+                Available
+              </h2>
               <div className="space-y-3">
                 {activeCodes.map((code) => (
                   <GlassCard
@@ -92,7 +94,9 @@ export default function DiscountsPage() {
                     className="flex items-center justify-between"
                   >
                     <div>
-                      <p className="font-mono text-lg font-bold">{code.code}</p>
+                      <p className="font-mono text-lg font-bold text-purple-300">
+                        {code.code}
+                      </p>
                       <p className="text-sm text-white/60">
                         {code.percentOff}% off • Earned{" "}
                         {formatDate(code.createdAt)}

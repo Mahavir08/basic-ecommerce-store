@@ -2,11 +2,18 @@
 
 /**
  * Client-side providers wrapper.
- * Includes AuthProvider for authentication state.
+ * Includes AuthProvider and CartProvider.
  */
 
 import { AuthProvider } from '@/lib/auth';
+import { CartProvider } from '@/lib/cart';
 
 export function Providers({ children }: { children: React.ReactNode }) {
-  return <AuthProvider>{children}</AuthProvider>;
+  return (
+    <AuthProvider>
+      <CartProvider>
+        {children}
+      </CartProvider>
+    </AuthProvider>
+  );
 }
